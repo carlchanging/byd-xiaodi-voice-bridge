@@ -35,7 +35,9 @@ qqmap://wecarmap/routeplan?to=天宝(地铁站)&tocoord=23.047320,113.778679
 
 ## 安装与使用
 
-1. 下载 `apk/VoiceBridge-v1.0-debug.apk`，安装到车机（`adb install -r` 或车机文件管理器）。
+1. 下载安装包，安装到车机（`adb install -r` 或车机文件管理器）：
+   - **推荐**：从 [Releases](https://github.com/carlchanging/byd-xiaodi-voice-bridge/releases) 下载对应版本的 APK 附件（如 [v1.0](https://github.com/carlchanging/byd-xiaodi-voice-bridge/releases/download/v1.0/VoiceBridge-v1.0-debug.apk)）；
+   - 也可使用仓库内 `apk/VoiceBridge-v1.0-debug.apk`。
 2. 桌面会出现两个图标：
    - **百度地图手机版**：主图标，小迪「打开地图」及导航都用这个入口；
    - **语音桥设置**：点它选择实际转发目标地图、查看语音指令诊断。
