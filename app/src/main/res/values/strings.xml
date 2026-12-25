@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">百度地图手机版</string>
+    <string name="settings_title">语音桥设置</string>
+    <string name="shortcut_settings_short">转发设置</string>
+    <string name="shortcut_settings_long">选择转发目标地图</string>
+</resources>

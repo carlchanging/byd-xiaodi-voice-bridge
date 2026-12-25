@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+def appVersionName = "1.0"
+def appVersionCode = 1
+
+android {
+    namespace 'com.voicebridge.tmap'
+    compileSdk 34
+    buildToolsVersion "34.0.0"
+
+    defaultConfig {
+        // 伪装成百度手机版地图包名，便于在小迪“默认地图”里被识别，且不与百度车机版冲突
+        applicationId "com.baidu.BaiduMap"
+        minSdk 26
+        targetSdk 29
+        versionCode appVersionCode
+        versionName appVersionName
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// 产物名带版本号，方便 GitHub Release 归档
+tasks.configureEach { task ->
+    if (task.name == 'assembleDebug' || task.name == 'assembleRelease') {
+        task.doLast {
+            def dir = task.name == 'assembleDebug' ? 'debug' : 'release'
+            def src = file("${buildDir}/outputs/apk/${dir}/app-${dir}.apk")
+            if (src.exists()) {
+                copy {
+                    from src
+                    into "${buildDir}/outputs/apk/${dir}"
+                    rename { "VoiceBridge-v${appVersionName}-${dir}.apk" }
+                }
+            }
+        }
+    }
+}

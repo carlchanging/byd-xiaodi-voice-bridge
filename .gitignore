@@ -1,0 +1,24 @@
+# 本机 Android SDK 路径
+local.properties
+
+# Gradle 构建产物与缓存
+.gradle/
+build/
+*/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 签名密钥（如后续改用 release 签名，切勿提交）
+*.jks
+*.keystore
+keystore.properties
+
+# 系统
+.DS_Store
+Thumbs.db
