@@ -9,6 +9,9 @@ captures/
 .externalNativeBuild/
 .cxx/
 
+# 发布安装包统一走 GitHub Releases 附件，不入库
+/apk/
+
 # IDE
 .idea/
 *.iml
